@@ -1,0 +1,68 @@
+[
+  {
+    "id": "rose-real",
+    "asset": "rose-real.webp",
+    "sourcePage": "https://www.mykitchenworktop.co.uk/product/rosa-tea-marble/",
+    "sourceImage": "https://www.mykitchenworktop.co.uk/wp-content/uploads/2023/02/d85a8550ac4af63d7f1fdb7b85430728-951b2060-543b-11ed-9661-b9f627a516e4.jpg",
+    "imageWidth": 1947,
+    "imageHeight": 1946,
+    "originalWidth": 1947,
+    "originalHeight": 1946,
+    "physicalScale": null,
+    "license": "Supplier photograph; reuse permission not confirmed; review before publication",
+    "notes": "Candidate only; check appearance, crop and colour. Scale is illustrative."
+  },
+  {
+    "id": "ming-original",
+    "error": "No native image passed resolution gate"
+  },
+  {
+    "id": "ming-classico",
+    "asset": "ming-classico.webp",
+    "sourcePage": "https://www.artistictile.com/products/ming-classico-slmch2",
+    "sourceImage": "https://cdn.shopify.com/s/files/1/0272/6956/2456/files/SLMCH2-21529-37-db8e12b2-1750-4977-858e-7ffcaaee13d8-resized_81c0ce83-9000-4484-bd8e-485ac01ca6c6.jpg?v=1769295967",
+    "imageWidth": 3200,
+    "imageHeight": 2085,
+    "originalWidth": 4000,
+    "originalHeight": 2606,
+    "physicalScale": null,
+    "license": "Supplier photograph; reuse permission not confirmed; review before publication",
+    "notes": "Candidate only; check appearance, crop and colour. Scale is illustrative."
+  },
+  {
+    "id": "white-alt",
+    "error": "No native image passed resolution gate"
+  },
+  {
+    "id": "grigio-alt",
+    "error": "No native image passed resolution gate"
+  },
+  {
+    "id": "rose-original",
+    "error": "No native image passed resolution gate"
+  },
+  {
+    "id": "arabescato-corchia-original",
+    "error": "No native image passed resolution gate"
+  },
+  {
+    "id": "giallo-siena-original",
+    "error": "No native image passed resolution gate"
+  },
+  {
+    "id": "sand-original",
+    "error": "No native image passed resolution gate"
+  },
+  {
+    "id": "rosso-levanto-original",
+    "error": "No native image passed resolution gate"
+  },
+  {
+    "id": "azul-macaubas-original",
+    "error": "No native image passed resolution gate"
+  },
+  {
+    "id": "grigio-carnico-original",
+    "error": "No native image passed resolution gate"
+  }
+]
