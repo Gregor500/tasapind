@@ -1,0 +1,179 @@
+{
+  "originals": [
+    {
+      "asset": "arabescato-corchia.webp",
+      "width": 1200,
+      "height": 800,
+      "size": 34648
+    },
+    {
+      "asset": "azul-macaubas.webp",
+      "width": 1200,
+      "height": 800,
+      "size": 94694
+    },
+    {
+      "asset": "black.jpg",
+      "width": 1200,
+      "height": 658,
+      "size": 136985
+    },
+    {
+      "asset": "botticino-classico.webp",
+      "width": 1200,
+      "height": 800,
+      "size": 28624
+    },
+    {
+      "asset": "giallo-siena.webp",
+      "width": 1200,
+      "height": 800,
+      "size": 30298
+    },
+    {
+      "asset": "green-slab.jpg",
+      "width": 2717,
+      "height": 1584,
+      "size": 554207
+    },
+    {
+      "asset": "grigio-carnico.webp",
+      "width": 1200,
+      "height": 1200,
+      "size": 187592
+    },
+    {
+      "asset": "ivory-slab.jpg",
+      "width": 3928,
+      "height": 2404,
+      "size": 522123
+    },
+    {
+      "asset": "ming-green.jpg",
+      "width": 1280,
+      "height": 903,
+      "size": 185623
+    },
+    {
+      "asset": "palissandro.webp",
+      "width": 1200,
+      "height": 1200,
+      "size": 37172
+    },
+    {
+      "asset": "rose.webp",
+      "width": 1200,
+      "height": 1200,
+      "size": 182688
+    },
+    {
+      "asset": "rosso-levanto.webp",
+      "width": 1200,
+      "height": 800,
+      "size": 216386
+    },
+    {
+      "asset": "sand.webp",
+      "width": 1200,
+      "height": 800,
+      "size": 101672
+    },
+    {
+      "asset": "silver-slab.jpg",
+      "width": 1604,
+      "height": 956,
+      "size": 174850
+    },
+    {
+      "asset": "white-slab.jpg",
+      "width": 1001,
+      "height": 608,
+      "size": 61292
+    }
+  ],
+  "candidates": [
+    {
+      "id": "rose",
+      "error": "No qualifying full-face source image found"
+    },
+    {
+      "id": "white",
+      "error": "No qualifying full-face source image found"
+    },
+    {
+      "id": "black",
+      "asset": "black.webp",
+      "sourcePage": "https://findsurfaces.com/products/nero-marquina-marble-slabs-fs92401234-1-3450-x-2000-x-20-mm",
+      "sourceImage": "https://cdn.shopify.com/s/files/1/0670/5614/0609/files/Nero-Marquina-Marble-Slabs-FS92401234-1-3450-x-2000-x-20-mm-4.jpg?v=1773603381",
+      "imageWidth": 3200,
+      "imageHeight": 1754,
+      "originalWidth": 3256,
+      "originalHeight": 1785,
+      "physicalScale": {
+        "productWidthMm": 3450,
+        "productHeightMm": 2000,
+        "exactImageScaleVerified": false
+      },
+      "license": "Supplier photograph; reuse permission not confirmed; review before publication",
+      "notes": "Candidate only; verify visually and confirm usage rights. No upsampling."
+    },
+    {
+      "id": "arabescato-corchia",
+      "error": "No qualifying full-face source image found"
+    },
+    {
+      "id": "palissandro",
+      "asset": "palissandro.webp",
+      "sourcePage": "https://findsurfaces.com/products/palissandro-classico-super-extra-marble-slabs-fs66937210-3000-x-1500-x-30-mm",
+      "sourceImage": "https://cdn.shopify.com/s/files/1/0670/5614/0609/files/Palissandro-Classico-Super-Extra-Marble-Slabs-FS66937210-3000-x-1500-x-30-mm-4.jpg?v=1764106027",
+      "imageWidth": 2880,
+      "imageHeight": 1368,
+      "originalWidth": 2880,
+      "originalHeight": 1368,
+      "physicalScale": {
+        "productWidthMm": 3000,
+        "productHeightMm": 1500,
+        "exactImageScaleVerified": false
+      },
+      "license": "Supplier photograph; reuse permission not confirmed; review before publication",
+      "notes": "Candidate only; verify visually and confirm usage rights. No upsampling."
+    },
+    {
+      "id": "giallo-siena",
+      "error": "No qualifying full-face source image found"
+    },
+    {
+      "id": "sand",
+      "error": "No qualifying full-face source image found"
+    },
+    {
+      "id": "rosso-levanto",
+      "error": "No qualifying full-face source image found"
+    },
+    {
+      "id": "azul-macaubas",
+      "error": "No qualifying full-face source image found"
+    },
+    {
+      "id": "grigio-carnico",
+      "error": "No qualifying full-face source image found"
+    },
+    {
+      "id": "silver",
+      "error": "No qualifying full-face source image found"
+    },
+    {
+      "id": "pink-pearl-cc0",
+      "asset": "pink-pearl-cc0.webp",
+      "sourcePage": "https://www.sharetextures.com/textures/floor/pink_pearl_marble",
+      "sourceImage": "https://download.cc0-textures.com/st/pink_pearl_marble-4K.zip",
+      "imageWidth": 3200,
+      "imageHeight": 3200,
+      "originalWidth": 4096,
+      "originalHeight": 4096,
+      "physicalScale": null,
+      "license": "CC0",
+      "notes": "Photographed pink marble by Ozgen Karagol Arslan. Representative pink marble, not a verified Rosa Tea slab."
+    }
+  ]
+}
