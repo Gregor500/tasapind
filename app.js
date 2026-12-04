@@ -740,12 +740,13 @@
     }
     ctx.clip('evenodd');
     const s0=project(part.toWorld({x:0,y:0})),sx=project(part.toWorld({x:1,y:0})),sy=project(part.toWorld({x:0,y:1}));
-    ctx.fillStyle=palette().base;ctx.fillRect(-1000,-1000,5000,5000);
+    const bounds=G.bounds(screen);const fillFace=()=>ctx.fillRect(bounds.minX-1,bounds.minY-1,bounds.width+2,bounds.height+2);
+    ctx.fillStyle=palette().base;fillFace();
     if(image){
       const m=T.projectedImageTransform(textureFrame(state,image),placement,{origin:s0,x:{x:sx.x-s0.x,y:sx.y-s0.y},y:{x:sy.x-s0.x,y:sy.y-s0.y}});
       paintPhoto(ctx,image,m);
     }
-    if(shade){ctx.fillStyle='rgba(16,25,32,'+shade+')';ctx.fillRect(-1000,-1000,5000,5000);}
+    if(shade){ctx.fillStyle='rgba(16,25,32,'+shade+')';fillFace();}
     ctx.restore();path(ctx,screen);ctx.strokeStyle='rgba(90,91,88,.25)';ctx.lineWidth=.7;ctx.stroke();
     return screen;
   }
@@ -764,7 +765,11 @@
     const moved=(p,id)=>{const o=offset(id);return {x:p.x+o.x,y:p.y+o.y,z:p.z+o.z};};
     const list=parts().map(p=>({...p,toWorld:q=>moved(p.toWorld(q),p.id)})),project=projectSetup(list,rect);
     const a=azimuth*Math.PI/180,e=elevation*Math.PI/180,viewer={x:Math.sin(a)*Math.cos(e),y:-Math.cos(a)*Math.cos(e),z:Math.sin(e)};
-    const faces=[],depth=vertices=>vertices.reduce((sum,p)=>sum+(p.x*viewer.x+p.y*viewer.y+p.z*viewer.z)/vertices.length,0);
+    const faces=[],V=window.FaceVisibility,depth=p=>p.x*viewer.x+p.y*viewer.y+p.z*viewer.z;
+    const addFace=(data,vertices,holes=[])=>{
+      const visibility=V.prepare(vertices.map(project),vertices.map(depth),holes.map(ring=>ring.map(project)));
+      if(visibility)faces.push({...data,...visibility});
+    };
     if(!mini){
       const bounds=G.bounds(state.points),center=project({x:(bounds.minX+bounds.maxX)/2,y:(bounds.minY+bounds.maxY)/2,z:-140});
       ctx.save();ctx.translate(center.x,center.y+12);ctx.scale(1,.17);const radius=rect.w*.4,g=ctx.createRadialGradient(0,0,radius*.15,0,0,radius);g.addColorStop(0,'rgba(40,48,54,.16)');g.addColorStop(1,'rgba(40,48,54,0)');ctx.fillStyle=g;ctx.beginPath();ctx.arc(0,0,radius,0,Math.PI*2);ctx.fill();ctx.restore();
@@ -773,30 +778,43 @@
       if(f.kind==='top'||f.kind==='outer'||(!exploded&&f.kind==='bevel'))continue;
       if(f.normal.x*viewer.x+f.normal.y*viewer.y+f.normal.z*viewer.z<=.00001)continue;
       const vertices=f.vertices.map(v=>moved(v,f.partId));
-      faces.push({body:true,kind:f.kind,screen:vertices.map(project),depth:depth(vertices)});
+      addFace({body:true,kind:f.kind,id:f.partId},vertices);
     }
     for(const hole of validHoles()){
       const hp=G.holePoints(hole);
       hp.forEach((p,i)=>{const b=hp[(i+1)%hp.length],l=G.distance(p,b),n={x:-(b.y-p.y)/l,y:(b.x-p.x)/l};
         if(n.x*viewer.x+n.y*viewer.y<=0)return;
         const q=[{...p,z:0},{...b,z:0},{...b,z:-s.thickness},{...p,z:-s.thickness}].map(v=>moved(v,'top'));
-        faces.push({body:true,kind:'hole',screen:q.map(project),depth:depth(q)});
+        addFace({body:true,kind:'hole',id:'top'},q);
       });
     }
     for(const p of list){
       if(p.normal.x*viewer.x+p.normal.y*viewer.y+p.normal.z*viewer.z<=0)continue;
-      const w=p.points.map(p.toWorld);faces.push({part:p,depth:depth(w)});
+      const w=p.points.map(p.toWorld),holes=p.id==='top'?validHoles().map(h=>G.holePoints(h).map(p.toWorld)):[];
+      addFace({part:p,id:p.id},w,holes);
     }
-    faces.sort((a,b)=>a.depth-b.depth);if(!mini)renderedFaces=[];
+    // Paint the top last (all solid faces lie beneath it in this view).
+    // Other planes can overlap even when their centroid ordering is wrong.
+    faces.sort((a,b)=>Number(a.part?.id==='top')-Number(b.part?.id==='top')||a.depth-b.depth);
+    if(!mini)renderedFaces=faces;
+    const painted=[];
     for(const f of faces){
+      ctx.save();
+      for(const previous of painted){
+        const rings=V.nearerRings(f,previous);if(!rings.length)continue;
+        ctx.beginPath();const b=f.bounds;ctx.rect(b.minX-3,b.minY-3,b.maxX-b.minX+6,b.maxY-b.minY+6);
+        for(const ring of rings){ctx.moveTo(ring[0].x,ring[0].y);for(let i=1;i<ring.length;i++)ctx.lineTo(ring[i].x,ring[i].y);ctx.closePath();}
+        ctx.clip('evenodd');
+      }
+      painted.push(f);
       if(f.body){
         path(ctx,f.screen);ctx.fillStyle=f.kind==='bevel'?'#9baeb3':palette().base;ctx.fill();
         ctx.fillStyle=f.kind==='hole'?'rgba(30,35,38,.27)':f.kind==='inner'?'rgba(30,35,38,.20)':'rgba(30,35,38,.12)';ctx.fill();
-        ctx.strokeStyle=f.kind==='bevel'?'rgba(50,76,85,.42)':'rgba(75,84,86,.23)';ctx.lineWidth=.6;ctx.stroke();continue;
+        ctx.strokeStyle=f.kind==='bevel'?'rgba(50,76,85,.42)':'rgba(75,84,86,.23)';ctx.lineWidth=.6;ctx.stroke();ctx.restore();continue;
       }
       const screen=texturedFace(ctx,f.part,project,image,s.placements[f.part.id],f.part.id==='top'?0:.07);
-      if(!mini)renderedFaces.push({id:f.part.id,points:screen});
       if(!mini&&isEditing()&&f.part.id===selectedStrip){path(ctx,screen);ctx.strokeStyle='rgba(37,76,88,.6)';ctx.lineWidth=1.4;ctx.stroke();}
+      ctx.restore();
     }
   }
   function drawSlab(ctx,w,h){
@@ -1076,7 +1094,7 @@
   function canvasUp(e){
     if(!gesture)return;const g=gesture;gesture=null;
     if(g.kind==='stock'){pushHistory(g.projectBefore);renderPanel();renderCost();renderSurfaces();}
-    else if(!g.moved&&isEditing()){const p=mousePoint(e,canvas),face=renderedFaces.slice().reverse().find(f=>G.pointInPolygon(p,f.points));if(face&&face.id!=='top'){selectedStrip=face.id;selectedPart=face.id;selectedEdge=stripById(face.id).edgeIndex;renderPanel();draw();}}
+    else if(!g.moved&&isEditing()){const p=mousePoint(e,canvas),face=window.FaceVisibility.frontAt(renderedFaces,p);if(face&&face.id!=='top'&&stripById(face.id)){selectedStrip=face.id;selectedPart=face.id;selectedEdge=stripById(face.id).edgeIndex;renderPanel();draw();}}
   }
   canvas.addEventListener('pointerup',canvasUp);canvas.addEventListener('pointercancel',e=>{if(gesture?.kind==='stock')state=gesture.before;gesture=null;render();});
   const svg=$('editorSvg');
