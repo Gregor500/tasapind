@@ -1,4 +1,4 @@
-/* Published material references and original supplier photographs; checked 2026-12-04. */
+/* Published material references and representative stone photographs; updated 2026-12-04. */
 window.StoneMaterials = Object.freeze([
   {
     "id": "ivory",
@@ -56,13 +56,14 @@ window.StoneMaterials = Object.freeze([
     "priceM2": 415,
     "referenceThickness": 20,
     "priceDate": "04.12.2026",
-    "photo": "assets/materials/palissandro.webp",
+    "photo": "assets/materials/palissandro-hd.webp",
     "priceSource": "Marmi di Carrara srl",
     "priceUrl": "https://www.marmidicarrara.com/en/prices",
     "priceScope": "20 mm poleeritud plaadi alghind tehasest Carraras, KM-ta. Transport ja töötlus lisanduvad.",
-    "photoSource": "Foto: Marmi di Carrara srl",
-    "photoUrl": "https://www.marmidicarrara.com/en/materials/palissandro",
-    "photoAssetUrl": "https://www.marmidicarrara.com/api/media/file/palissandro-1-1200x1200.webp"
+    "photoSource": "Foto: Find Surfaces Ltd · Palissandro Classico Super Extra",
+    "photoUrl": "https://findsurfaces.com/products/palissandro-classico-super-extra-marble-slabs-fs66937210-3000-x-1500-x-30-mm",
+    "photoAssetUrl": "https://cdn.shopify.com/s/files/1/0670/5614/0609/files/Palissandro-Classico-Super-Extra-Marble-Slabs-FS66937210-3000-x-1500-x-30-mm-4.jpg?v=1764106027",
+    "previewWidthMm": 3400
   },
   {
     "id": "botticino-classico",
@@ -118,12 +119,15 @@ window.StoneMaterials = Object.freeze([
     "priceM2": 125,
     "referenceThickness": 20,
     "priceDate": "04.12.2026",
-    "photo": "assets/materials/rose.webp",
+    "photo": "assets/materials/rose-hd.webp",
     "priceSource": "Marmi di Carrara srl",
     "priceUrl": "https://www.marmidicarrara.com/en/prices",
     "priceScope": "20 mm poleeritud plaadi alghind tehasest Carraras, KM-ta. Transport ja töötlus lisanduvad.",
-    "photoSource": "Foto: Marmi di Carrara srl",
-    "photoUrl": "https://www.marmidicarrara.com/en/materials/rosa-tea"
+    "photoSource": "Foto: ShareTextures · Pink Pearl (illustratiivne, mitte Rosa Tea)",
+    "photoUrl": "https://www.sharetextures.com/textures/floor/pink_pearl_marble",
+    "photoAssetUrl": "https://download.cc0-textures.com/st/pink_pearl_marble-4K.zip",
+    "previewWidthMm": 3200,
+    "illustrativePhoto": true
   },
   {
     "id": "rosso-levanto",
@@ -230,11 +234,13 @@ window.StoneMaterials = Object.freeze([
     "priceM2": 78,
     "referenceThickness": 20,
     "priceDate": "04.12.2026",
-    "photo": "assets/materials/black.jpg",
+    "photo": "assets/materials/black-hd.webp",
     "priceSource": "Marmi di Carrara online shop",
     "priceUrl": "https://marmidicarrara.eu/en/prodotto/lastre-di-nero-marquina-in-marmo-di-spessore-20mm/",
     "priceScope": "20 mm plaadi avaldatud hind, KM-ta. Transport ja töötlus lisanduvad.",
-    "photoSource": "Foto: Find Surfaces Ltd",
-    "photoUrl": "https://findsurfaces.com/products/nero-marquina-marble-slabs-fs92401234-1-3450-x-2000-x-20-mm"
+    "photoSource": "Foto: Find Surfaces Ltd · Nero Marquina",
+    "photoUrl": "https://findsurfaces.com/products/nero-marquina-marble-slabs-fs92401234-1-3450-x-2000-x-20-mm",
+    "photoAssetUrl": "https://cdn.shopify.com/s/files/1/0670/5614/0609/files/Nero-Marquina-Marble-Slabs-FS92401234-1-3450-x-2000-x-20-mm-4.jpg?v=1773603381",
+    "previewWidthMm": 3200
   }
 ]);

@@ -62,21 +62,21 @@
     "id": "nero-marquina",
     "name": "Nero Marquina",
     "type": "Natural marble",
-    "imageWidth": 1200,
-    "imageHeight": 658,
+    "imageWidth": 3200,
+    "imageHeight": 1754,
     "sourcePage": "https://findsurfaces.com/products/nero-marquina-marble-slabs-fs92401234-1-3450-x-2000-x-20-mm",
-    "sourceImage": "https://findsurfaces.com/cdn/shop/files/Nero-Marquina-Marble-Slabs-FS92401234-1-3450-x-2000-x-20-mm-4_1200x.jpg?v=1773603381",
-    "attribution": "Foto: Find Surfaces Ltd",
-    "license": "Supplier photo, no open reuse license found",
+    "sourceImage": "https://cdn.shopify.com/s/files/1/0670/5614/0609/files/Nero-Marquina-Marble-Slabs-FS92401234-1-3450-x-2000-x-20-mm-4.jpg?v=1773603381",
+    "attribution": "Foto: Find Surfaces Ltd · Nero Marquina",
+    "license": "Supplier photograph; reuse permission not confirmed; review before publication",
     "licenseUrl": null,
     "physicalScale": {
       "productWidthMm": 3450,
       "productHeightMm": 2000,
-      "thicknessMm": 20,
       "exactImageScaleVerified": false
     },
-    "notes": "Clean full-face material photograph linked from real Nero Marquina slab listing FS92401234-1. No border, watermark, label or room scene. Product dimensions documented, exact image crop scale not documented. Use as illustrative material photo, not proof of actual ordered slab.",
-    "asset": "black.jpg"
+    "notes": "Native high-resolution face photo, no upsampling. Photo width remains an editable estimate; confirm supplier photograph reuse rights and actual slab before commercial use.",
+    "asset": "black-hd.webp",
+    "previewWidthMm": 3200
   },
   {
     "id": "verde-guatemala",
@@ -104,16 +104,17 @@
     "id": "rosa-tea",
     "name": "Rosa Tea",
     "type": "Natural stone / marble commercial category",
-    "imageWidth": 1200,
-    "imageHeight": 1200,
-    "sourcePage": "https://www.marmidicarrara.com/en/materials/rosa-tea",
-    "sourceImage": "https://www.marmidicarrara.com/api/media/file/rosa-tea-1-1200x1200.webp",
-    "attribution": "Foto: Marmi di Carrara srl",
-    "license": "Supplier photo, all rights reserved; no open reuse license found",
-    "licenseUrl": null,
+    "imageWidth": 3200,
+    "imageHeight": 3200,
+    "sourcePage": "https://www.sharetextures.com/textures/floor/pink_pearl_marble",
+    "sourceImage": "https://download.cc0-textures.com/st/pink_pearl_marble-4K.zip",
+    "attribution": "ShareTextures · photography Ozgen Karagol Arslan",
+    "license": "CC0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
     "physicalScale": null,
-    "notes": "Real photographed stone sample from supplier catalogue. Illustrative texture; not a photograph of the actual purchased slab. Physical scale not specified. Visually inspected to exclude blocks, room scenes, labels and borders.",
-    "asset": "rose.webp"
+    "notes": "High-resolution real photographic CC0 pink marble reference; illustrates the colour family, not a Rosa Tea slab. Price reference remains Rosa Tea; actual slab to be confirmed. Photo scale is an editable estimate.",
+    "asset": "rose-hd.webp",
+    "previewWidthMm": 3200
   },
   {
     "id": "calacatta-carrara",
@@ -153,5 +154,24 @@
     "asset": "ming-green.jpg",
     "sourceMaterialName": "Ming Green Chiaro",
     "previewWidthMm": 3200
+  },
+  {
+    "id": "palissandro",
+    "name": "Palissandro",
+    "asset": "palissandro-hd.webp",
+    "sourcePage": "https://findsurfaces.com/products/palissandro-classico-super-extra-marble-slabs-fs66937210-3000-x-1500-x-30-mm",
+    "sourceImage": "https://cdn.shopify.com/s/files/1/0670/5614/0609/files/Palissandro-Classico-Super-Extra-Marble-Slabs-FS66937210-3000-x-1500-x-30-mm-4.jpg?v=1764106027",
+    "imageWidth": 2880,
+    "imageHeight": 1368,
+    "physicalScale": {
+      "productWidthMm": 3000,
+      "productHeightMm": 1500,
+      "exactImageScaleVerified": false
+    },
+    "previewWidthMm": 3400,
+    "attribution": "Foto: Find Surfaces Ltd · Palissandro Classico Super Extra",
+    "license": "Supplier photograph; reuse permission not confirmed; review before publication",
+    "licenseUrl": null,
+    "notes": "Native high-resolution face photo, no upsampling. Photo width remains an editable estimate; confirm supplier photograph reuse rights and actual slab before commercial use."
   }
 ]

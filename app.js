@@ -498,7 +498,7 @@
   }
   function renderDock(){
     $('activeMaterialName').textContent=palette().name;
-    $('activeMaterialInfo').textContent=fmt(slab().thickness)+' mm · '+(slab().photo?'sinu plaadifoto':'materjalifoto');
+    $('activeMaterialInfo').textContent=fmt(slab().thickness)+' mm · '+(slab().photo?'sinu plaadifoto':palette().illustrativePhoto?'illustratiivne kivimuster':'materjalifoto');
     const oldScroll=$('materialTrack').scrollLeft;
     // Keep saved catalogue materials available while the showcase dock stays at 14.
     const dockPalettes=palettes.filter(p=>(!p.archived&&p.replaces!==state.material)||p.id===state.material);
@@ -714,7 +714,7 @@
   function textureFrame(st,image){return T.mapping(image.naturalWidth,image.naturalHeight,textureSettings(st));}
   function paintPhoto(ctx,image,m){
     if(!image)return;
-    ctx.save();ctx.transform(m.a,m.b,m.c,m.d,m.e,m.f);ctx.drawImage(image,0,0);ctx.restore();
+    ctx.save();ctx.imageSmoothingEnabled=true;ctx.imageSmoothingQuality='high';ctx.transform(m.a,m.b,m.c,m.d,m.e,m.f);ctx.drawImage(image,0,0);ctx.restore();
   }
   function photoCoverage(){
     const image=imageForMaterial();if(!image)return true;
