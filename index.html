@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="et">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5f6f7">
+  <meta name="description" content="Tasapindade materjalid, mõõdud ja hinnad. Ruumiline esitlus, töökoja ülevaade ning kuju ja servade seadistamine.">
+  <title>Tasapind — kuju, materjal ja paigutus</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="geometry.js" defer></script>
+  <script src="material-pricing.js" defer></script>
+  <script src="materials.js" defer></script>
+  <script src="surface-project.js" defer></script>
+  <script src="showcase-project.js" defer></script>
+  <script src="miter-mesh.js" defer></script>
+  <script src="texture-mapping.js" defer></script>
+  <script src="material-texture.js" defer></script>
+  <script src="drawing-spec.js" defer></script>
+  <script src="drawing-sheet.js" defer></script>
+  <script src="app.js" defer></script>
+</head>
+<body data-view="client" data-workshop-tab="overview" data-edit-tab="shape" class="is-presenting">
+  <header class="app-header">
+    <a class="wordmark" href="#" aria-label="Tasapind">TASAPIND</a>
+    <div class="view-navigation">
+      <span id="viewLabel" hidden>Töökoja vaade</span>
+      <nav id="workshopTabs" class="mode-tabs workshop-tabs" aria-label="Töökoja vaated" hidden>
+        <button type="button" data-workshop-tab="overview" aria-pressed="true">Ülevaade</button>
+        <button type="button" data-workshop-tab="pricing" aria-pressed="false">Hinnastus</button>
+        <button type="button" data-workshop-tab="drawings" aria-pressed="false">Joonised</button>
+      </nav>
+      <nav id="editTabs" class="mode-tabs" aria-label="Muutmise vahelehed" hidden>
+        <button type="button" data-edit-tab="shape" aria-pressed="true">Kuju ja servad</button>
+        <button type="button" data-edit-tab="slab" aria-pressed="false">Plaadipaigutus</button>
+        <button type="button" data-edit-tab="pricing" aria-pressed="false">Hinnad</button>
+      </nav>
+    </div>
+    <div class="project-actions">
+      <button type="button" class="btn btn-outline" id="workshopButton">Töökoja vaade</button>
+      <details id="projectFileMenu" class="project-file-menu" hidden>
+        <summary class="btn btn-quiet">Projekt</summary>
+        <div class="file-menu-popup">
+        <button type="button" class="btn btn-quiet" id="loadProject" hidden>Ava projekt</button>
+        <button type="button" class="btn btn-quiet" id="saveProject" hidden>
+        <span>Salvesta</span>
+        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M5 18v3h14v-3" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+        </div>
+      </details>
+      <button type="button" class="btn btn-outline" id="presentButton" hidden>Esita</button>
+      <button type="button" class="btn btn-dark" id="editButton" hidden>Muuda</button>
+      <button type="button" class="btn btn-dark" id="doneButton" hidden>Valmis</button>
+    </div>
+  </header>
+
+  <section class="surface-bar" aria-label="Projekti tasapinnad">
+    <div class="surface-bar-label"><span>Tasapinnad</span><span id="surfaceCount" aria-live="polite">1 / 1</span></div>
+    <div id="surfaceTrack" class="surface-track" role="tablist" aria-label="Vali tasapind" aria-orientation="horizontal"></div>
+    <div class="surface-actions">
+      <button id="addSurface" type="button" class="btn btn-quiet" aria-label="Lisa tasapind" title="Lisa tasapind">+</button>
+      <button id="surfaceOptions" type="button" class="icon-button" aria-label="Tasapinna valikud" title="Tasapinna valikud"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="12" r="1.7" fill="currentColor"/><circle cx="12" cy="12" r="1.7" fill="currentColor"/><circle cx="19" cy="12" r="1.7" fill="currentColor"/></svg></button>
+    </div>
+  </section>
+
+  <main class="app-layout">
+    <section id="emptyProject" class="empty-project" aria-label="Tühi projekt" hidden>
+      <h1>Projekt on tühi</h1>
+      <button id="emptyAddSurface" type="button" class="btn btn-outline">Lisa tasapind</button>
+    </section>
+    <section id="workshopContent" class="workshop-content" aria-label="Töökoja ülevaade" hidden></section>
+    <section class="stage" id="stage" role="tabpanel" aria-label="Tasapinna eelvaade">
+      <div class="scene-heading"><h1 id="sceneTitle">Tasapind</h1><p id="sceneSubtitle" hidden></p></div>
+      <div class="scene-controls" aria-label="Vaate juhtimine">
+        <nav id="drawingTabs" class="drawing-tabs" aria-label="Joonise vaade" hidden>
+          <button type="button" data-drawing="shape" aria-pressed="true">2D</button>
+          <button type="button" data-drawing="product" aria-pressed="false">3D</button>
+          <button type="button" data-drawing="slab" aria-pressed="false">Plaat</button>
+        </nav>
+        <div class="history-controls">
+          <button type="button" class="icon-button" id="undoButton" title="Võta tagasi" aria-label="Võta tagasi">
+            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m9 6-5 5 5 5M4 11h10a6 6 0 0 1 6 6" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </button>
+          <button type="button" class="icon-button" id="redoButton" title="Tee uuesti" aria-label="Tee uuesti">
+            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m15 6 5 5-5 5m5-5H10a6 6 0 0 0-6 6" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </button>
+        </div>
+        <button type="button" class="btn btn-soft" id="jointView" aria-pressed="false" title="Näita detaile eraldi ja nende kaldliiteid">Liited</button>
+        <button type="button" class="btn btn-soft" id="fitView">Mahuta vaatesse</button>
+        <button type="button" class="btn btn-outline" id="saveDrawing" hidden>Salvesta joonis</button>
+      </div>
+      <div id="viewport" class="viewport">
+        <canvas id="sceneCanvas" aria-label="Tasapinna ruumiline eelvaade"></canvas>
+        <svg id="editorSvg" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Tasapinna mõõdujoonis ja kontuuri redaktor" hidden></svg>
+        <div id="drawingSheet" class="drawing-sheet" role="region" aria-label="Tasapinna mõõdud, servad ja lõiked" tabindex="0" hidden></div>
+      </div>
+      <div class="presentation-price" id="presentationPrice" aria-live="polite"><span class="price-caption" id="presentationLabel">Lõpphind</span><strong id="presentationTotal"></strong></div>
+      <p class="stage-status" id="stageStatus" role="status" aria-live="polite"></p>
+      <div class="material-area">
+        <div class="material-caption" aria-live="polite">
+          <strong id="activeMaterialName">Bianco Carrara</strong>
+          <span id="activeMaterialInfo">20 mm · materjalifoto</span>
+        </div>
+        <div id="materialDock" class="material-dock">
+          <button type="button" id="dockPrev" class="dock-navigation" aria-label="Eelmised materjalid" title="Eelmised materjalid">
+            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m14 6-6 6 6 6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </button>
+          <div id="materialTrack" class="material-track" role="group" aria-label="Materjalivalik"></div>
+          <button type="button" id="dockNext" class="dock-navigation" aria-label="Järgmised materjalid" title="Järgmised materjalid">
+            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m10 6 6 6-6 6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <aside id="sidebar" class="sidebar" aria-label="Tasapinna seaded">
+      <div id="panelContent" class="panel-content"></div>
+      <div id="costFooter" class="cost-footer">
+        <div class="footer-cost-row"><span id="footerLabel">Plaatide ostukulu</span><strong id="footerValue">—</strong></div>
+        <p id="footerDetail">Sisesta plaadiandmed.</p>
+        <button type="button" class="btn btn-dark" id="costButton">Vaata kuluarvestust</button>
+      </div>
+    </aside>
+  </main>
+  <footer class="app-footnote"><span>Mõõdud mm · hinnad €</span></footer>
+
+  <dialog id="surfaceDialog" class="surface-dialog" aria-labelledby="surfaceDialogTitle">
+    <div class="dialog-heading"><h2 id="surfaceDialogTitle">Tasapinna valikud</h2><button id="closeSurfaceDialog" type="button" class="icon-button" aria-label="Sulge tasapinna valikud"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></button></div>
+    <form id="surfaceForm">
+      <label for="surfaceName">Tasapinna nimi<input id="surfaceName" type="text" maxlength="40" required autocomplete="off"></label>
+      <div class="surface-dialog-actions"><button type="submit" class="btn btn-dark">Salvesta nimi</button><button id="duplicateSurface" type="button" class="btn btn-outline">Tee koopia</button><button id="removeSurface" type="button" class="btn btn-quiet danger">Eemalda tasapind</button></div>
+    </form>
+  </dialog>
+
+  <input id="photoInput" type="file" accept="image/*" hidden>
+  <input id="projectInput" type="file" accept="application/json,.json" hidden>
+  <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+  <dialog id="costDialog" class="cost-dialog" aria-labelledby="costTitle">
+    <div class="dialog-heading"><div><p class="eyebrow">SINU SISENDITE PÕHJAL</p><h2 id="costTitle">Kuluarvestus</h2></div><button id="closeCost" type="button" class="icon-button" aria-label="Sulge kuluarvestus"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></button></div>
+    <div id="costDetails"></div>
+  </dialog>
+</body>
+</html>
