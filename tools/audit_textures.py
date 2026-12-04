@@ -65,13 +65,24 @@ def pink_cc0():
         img=Image.open(io.BytesIO(z.read(files[0])))
         return save('pink-pearl-cc0',img,url,'https://www.sharetextures.com/textures/floor/pink_pearl_marble',None,'CC0','Photographed pink marble by Ozgen Karagol Arslan. Representative pink marble, not a verified Rosa Tea slab.')
     except Exception as e:return dict(id='pink-pearl-cc0',error=str(e))
-with concurrent.futures.ThreadPoolExecutor(max_workers=5) as pool:
-    records=list(pool.map(run,SOURCES.items()))
-records.append(pink_cc0())
-# Record actual dimensions for all original catalogue assets.
-old=[]
-for p in sorted(pathlib.Path('assets/materials').iterdir()):
-    if p.suffix.lower() not in ('.jpg','.jpeg','.png','.webp'):continue
-    with Image.open(p) as im: old.append(dict(asset=p.name,width=im.width,height=im.height,size=p.stat().st_size))
-(ROOT/'audit.json').write_text(json.dumps({'originals':old,'candidates':records},indent=2))
-print(json.dumps(records,indent=2))
+
+
+# Second pass: use the exact source URLs from the visual search, and ask the
+# same supplier for original images instead of its 1200 px catalogue derivatives.
+DIRECT=json.loads("{\"rose-real\":[[\"https://www.mykitchenworktop.co.uk/wp-content/uploads/2023/02/d85a8550ac4af63d7f1fdb7b85430728-951b2060-543b-11ed-9661-b9f627a516e4.jpg\",\"https://www.mykitchenworktop.co.uk/product/rosa-tea-marble/\"]],\"ming-original\":[[\"https://mistralstone.com/cdn/shop/files/ming-green-chiaro-marble-slab-mistral-stone.jpg?v=1794387467\",\"https://mistralstone.com/products/ming-green-chiaro-marble-slab\"]],\"ming-classico\":[[\"https://cdn.shopify.com/s/files/1/0272/6956/2456/files/SLMCH2-21529-37-db8e12b2-1750-4977-858e-7ffcaaee13d8-resized_81c0ce83-9000-4484-bd8e-485ac01ca6c6.jpg?v=1769295967\",\"https://www.artistictile.com/products/ming-classico-slmch2\"],[\"https://marbleandtileusa.com/cdn/shop/files/plp_Ming_Classico_SLMCH2.webp?v=1707861160\",\"https://marbleandtileusa.com/products/artistic-tile-ming-classico-marble-slab-3-4-honed-stone\"],[\"https://www.icestone.com/uploads/0-details1.jpg\",\"https://www.icestone.com/the-enduring-appeal-of-ming-classico-marble-product/\"]],\"white-alt\":[[\"https://static.wixstatic.com/media/e1506f_2db8b83c0ce844d08bb9e043bf0cd15a~mv2.jpg\",\"https://www.crownstoneinc.com/product-page/calacatta-marbles\"]],\"grigio-alt\":[[\"https://www.mykitchenworktop.co.uk/wp-content/uploads/2023/02/natural-stones-marble-marmore-grigio-carnico-c-c15558c0-5392-11ed-a004-1180335fd0c0.jpg\",\"https://www.mykitchenworktop.co.uk/product/grigio-carnico-marble/\"]]}")
+ORIGINALS=json.loads("{\"rose-original\":\"rosa-tea-1\",\"arabescato-corchia-original\":\"arabescato-corchia-1\",\"giallo-siena-original\":\"giallo-siena-1\",\"sand-original\":\"breccia-sarda-1\",\"rosso-levanto-original\":\"rosso-levanto-1\",\"azul-macaubas-original\":\"azul-macaubas-1\",\"grigio-carnico-original\":\"grigio-carnico-1\"}")
+def direct(task):
+    id,entries=task
+    for url,page in entries:
+        try:
+            img=Image.open(io.BytesIO(get(url)))
+            return save(id,img,url,page,None,'Supplier photograph; reuse permission not confirmed; review before publication','Candidate only; check appearance, crop and colour. Scale is illustrative.')
+        except Exception as e: print(id, str(e))
+    return dict(id=id,error='No native image passed resolution gate')
+for id,name in ORIGINALS.items():
+    page='https://www.marmidicarrara.com/en/materials/'+name.rsplit('-',1)[0]
+    DIRECT[id]=[('https://www.marmidicarrara.com/api/media/file/'+name+ext,page) for ext in ('.webp','.jpg','.png','.jpeg')]
+with concurrent.futures.ThreadPoolExecutor(max_workers=8) as pool:
+    records2=list(pool.map(direct,DIRECT.items()))
+(ROOT/'audit-pass2.json').write_text(json.dumps(records2,indent=2))
+print(json.dumps(records2,indent=2))
