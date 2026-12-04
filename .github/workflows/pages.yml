@@ -1,0 +1,70 @@
+name: Deploy Tasapind to GitHub Pages
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: github-pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+      - name: Run configurator tests
+        run: node --test *.test.cjs
+      - name: Stage the static site
+        run: |
+          mkdir _site
+          cp -r index.html style.css *.js assets _site/
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v4
+        with:
+          path: _site
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Publish site
+        id: deployment
+        uses: actions/deploy-pages@v4
+    outputs:
+      page_url: ${{ steps.deployment.outputs.page_url }}
+
+  verify:
+    needs: deploy
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+      - name: Check published files without authentication
+        env:
+          PAGE_URL: ${{ needs.deploy.outputs.page_url }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          for file in index.html style.css *.js assets/materials/*; do
+            url="${PAGE_URL%/}/$file?rev=$GITHUB_SHA"
+            for attempt in {1..6}; do
+              if curl --fail --silent --show-error --max-time 30 "$url" -o "$RUNNER_TEMP/published" && cmp -s "$file" "$RUNNER_TEMP/published"; then
+                break
+              fi
+              if [[ "$attempt" == 6 ]]; then
+                echo "::error::Published file differs or is inaccessible: $file"
+                exit 1
+              fi
+              sleep 5
+            done
+          done
